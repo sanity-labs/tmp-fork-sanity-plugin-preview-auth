@@ -16,14 +16,10 @@
   },
   "license": "MIT",
   "type": "module",
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
@@ -34,6 +30,9 @@
     "dist",
     "src"
   ],
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "build": "pkg-utils build --strict",
     "dev": "pkg-utils watch",
@@ -42,7 +41,13 @@
   },
   "devDependencies": {
     "@sanity/browserslist-config": "^1.0.5",
-    "@sanity/pkg-utils": "^6.0.0",
-    "typescript": "^5.0.0"
+    "@sanity/pkg-utils": "^14.3.6",
+    "typescript": "^6.0.3"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
   }
 }
